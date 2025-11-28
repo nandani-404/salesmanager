@@ -509,7 +509,7 @@ export default function TruckersPage() {
             >
               <Card className="overflow-hidden hover:shadow-xl transition-all duration-300 border-0 bg-white">
                 <div className="p-5">
-                  <div className="flex items-center justify-between gap-6">
+                  <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4 lg:gap-6">
                     {/* Left: Avatar & Info */}
                     <div className="flex items-center gap-4 flex-1 min-w-0">
                       <div
@@ -547,7 +547,7 @@ export default function TruckersPage() {
                     </div>
 
                     {/* Middle: Stats */}
-                    <div className="flex items-center gap-4">
+                    <div className="flex w-full lg:w-auto justify-between lg:justify-start gap-4">
                       <div className="text-center p-4 rounded-lg bg-emerald-50 border border-emerald-200 min-w-[140px]">
                         <p className="text-xs text-emerald-600 mb-1">
                           Completed Loads
@@ -565,7 +565,7 @@ export default function TruckersPage() {
                     </div>
 
                     {/* Right: Buttons */}
-                    <div className="flex items-center gap-3">
+                    <div className="flex w-full lg:w-auto items-center gap-3 mt-4 lg:mt-0">
                       <Button
                         variant="outline"
                         size="sm"

@@ -30,15 +30,24 @@ const menuItems = [
   { icon: Settings, label: "Settings", href: "/settings" },
 ];
 
-export function Sidebar() {
+export interface SidebarProps {
+  isOpen: boolean;
+  onClose: () => void;
+  collapsed: boolean;
+  setCollapsed: (value: boolean) => void;
+}
+
+export function Sidebar({ isOpen, onClose, collapsed, setCollapsed }: SidebarProps) {
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
 
   return (
     <aside
       className={cn(
         "fixed left-0 top-0 z-40 h-screen bg-white border-r border-gray-200 transition-all duration-300",
-        collapsed ? "w-20" : "w-72"
+        collapsed ? "w-20" : "w-72",
+        // Mobile styles
+        "transform md:translate-x-0",
+        !isOpen && "-translate-x-full md:translate-x-0"
       )}
     >
       <div className="flex h-full flex-col">
@@ -52,7 +61,7 @@ export function Sidebar() {
           )}
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="rounded-lg p-1.5 hover:bg-gray-100 transition-colors"
+            className="hidden md:block rounded-lg p-1.5 hover:bg-gray-100 transition-colors"
           >
             <ChevronLeft
               className={cn(
@@ -60,6 +69,13 @@ export function Sidebar() {
                 collapsed && "rotate-180"
               )}
             />
+          </button>
+          {/* Mobile Close Button */}
+          <button
+            onClick={onClose}
+            className="md:hidden rounded-lg p-1.5 hover:bg-gray-100 transition-colors ml-auto"
+          >
+            <ChevronLeft className="h-5 w-5 text-gray-600" />
           </button>
         </div>
 
@@ -76,6 +92,7 @@ export function Sidebar() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => onClose()} // Close sidebar on navigation (mobile)
                 className={cn(
                   "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all",
                   isActive

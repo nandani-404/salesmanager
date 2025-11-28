@@ -333,7 +333,7 @@ export default function ShippersPage() {
           </div>
 
           {/* Search Bar and View Toggle */}
-          <div className="flex items-center gap-4 mb-6">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-6">
             <div className="relative flex-1">
               <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
               <input
@@ -537,7 +537,7 @@ export default function ShippersPage() {
                 ) : (
                   <Card className="group hover:shadow-lg transition-all duration-300 border border-gray-100 bg-white rounded-xl overflow-hidden">
                     <CardContent className="p-5">
-                      <div className="flex items-center gap-6">
+                      <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4 lg:gap-6">
                         {/* Profile Icon */}
                         <motion.button
                           layoutId={`profile-icon-${shipper.id}`}
@@ -558,7 +558,7 @@ export default function ShippersPage() {
                         </div>
 
                         {/* Stats */}
-                        <div className="flex gap-8">
+                        <div className="flex w-full lg:w-auto justify-between lg:justify-start gap-4 lg:gap-8">
                           <div className="text-center">
                             <div className="flex items-center justify-center gap-1.5 mb-1">
                               <Package className="h-3.5 w-3.5 text-blue-600" />
@@ -590,7 +590,7 @@ export default function ShippersPage() {
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="flex gap-2">
+                        <div className="flex w-full lg:w-auto gap-2 mt-4 lg:mt-0">
                           <Button
                             variant="outline"
                             size="sm"

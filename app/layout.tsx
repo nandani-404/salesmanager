@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SWRegisterer } from "@/components/pwa/sw-registerer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -8,8 +9,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "FreightPro - Sales Management Dashboard",
-  description: "Professional freight sales management dashboard",
+  title: "TruckXpress - Sales Management Dashboard",
+  description: "TruckXpress - Manage shipments, track trucks, and streamline freight operations efficiently.",
+  manifest: "/manifest.json",
+  themeColor: "#0D6EFD",
 };
 
 export default function RootLayout({
@@ -19,7 +22,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#0D6EFD" />
+      </head>
       <body className={`${inter.variable} antialiased`}>
+        <SWRegisterer />
         {children}
       </body>
     </html>

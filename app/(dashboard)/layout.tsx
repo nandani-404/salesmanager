@@ -1,18 +1,9 @@
-import { Sidebar } from "@/components/layout/sidebar";
-import { Header } from "@/components/layout/header";
+import { DashboardLayoutContent } from "@/components/layout/dashboard-layout";
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <Sidebar />
-      <div className="pl-72">
-        <Header />
-        <main className="p-6">{children}</main>
-      </div>
-    </div>
-  );
+  return <DashboardLayoutContent>{children}</DashboardLayoutContent>;
 }

@@ -1,41 +1,52 @@
 "use client";
 
-import { Search, Bell } from "lucide-react";
+import { Search, Bell, Menu } from "lucide-react";
 import { useState } from "react";
 
 interface HeaderProps {
   title?: string;
   breadcrumbs?: { label: string; href?: string }[];
+  onMenuClick?: () => void;
 }
 
-export function Header({ title, breadcrumbs }: HeaderProps) {
+export function Header({ title, breadcrumbs, onMenuClick }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
     <header className="sticky top-0 z-30 border-b border-gray-200 bg-white">
-      <div className="flex h-16 items-center justify-between px-6">
-        {/* Breadcrumbs / Title */}
-        <div>
-          {breadcrumbs && breadcrumbs.length > 0 ? (
-            <nav className="flex items-center space-x-2 text-sm">
-              {breadcrumbs.map((crumb, index) => (
-                <div key={index} className="flex items-center">
-                  {index > 0 && <span className="mx-2 text-gray-400">/</span>}
-                  <span
-                    className={
-                      index === breadcrumbs.length - 1
-                        ? "font-medium text-gray-700"
-                        : "text-gray-500"
-                    }
-                  >
-                    {crumb.label}
-                  </span>
-                </div>
-              ))}
-            </nav>
-          ) : (
-            <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
-          )}
+      <div className="flex h-16 items-center justify-between px-4 md:px-6">
+        <div className="flex items-center gap-4">
+          {/* Mobile Menu Button */}
+          <button
+            onClick={onMenuClick}
+            className="md:hidden rounded-lg p-1.5 hover:bg-gray-100 transition-colors"
+          >
+            <Menu className="h-6 w-6 text-gray-600" />
+          </button>
+
+          {/* Breadcrumbs / Title */}
+          <div>
+            {breadcrumbs && breadcrumbs.length > 0 ? (
+              <nav className="flex items-center space-x-2 text-sm">
+                {breadcrumbs.map((crumb, index) => (
+                  <div key={index} className="flex items-center">
+                    {index > 0 && <span className="mx-2 text-gray-400">/</span>}
+                    <span
+                      className={
+                        index === breadcrumbs.length - 1
+                          ? "font-medium text-gray-700"
+                          : "text-gray-500"
+                      }
+                    >
+                      {crumb.label}
+                    </span>
+                  </div>
+                ))}
+              </nav>
+            ) : (
+              <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
+            )}
+          </div>
         </div>
 
         {/* Search & Actions */}

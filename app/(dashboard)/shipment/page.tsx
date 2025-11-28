@@ -492,7 +492,7 @@ export default function ShipmentPage() {
                 ) : (
                   /* List View - Minimal Compact Design */
                   <>
-                    <div className="flex items-center justify-between mb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
                       <div className="flex items-center gap-3">
                         <h3 className="text-lg font-bold text-gray-900">TM{load.loadNumber}</h3>
                         <span
@@ -584,7 +584,7 @@ export default function ShipmentPage() {
                       </div>
                     </div>
 
-                    <div className="flex gap-3">
+                    <div className="flex flex-col sm:flex-row gap-3">
                       <Button
                         variant="outline"
                         size="sm"
